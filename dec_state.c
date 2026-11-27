@@ -8,6 +8,7 @@
 
 #include "common_dictionary.h"
 #include "common_platform.h"
+#include "dec_dec_static_init.h"
 #include "dec_huffman.h"
 
 #if defined(__cplusplus) || defined(c_plusplus)
@@ -31,6 +32,9 @@ void BrotliDecoderOnFinish(const BrotliDecoderState* s);
 
 BROTLI_BOOL BrotliDecoderStateInit(BrotliDecoderState* s,
     brotli_alloc_func alloc_func, brotli_free_func free_func, void* opaque) {
+  if (!BrotliDecoderEnsureStaticInit()) {
+    return BROTLI_FALSE;
+  }
   BROTLI_DECODER_ON_START(s);
   if (!alloc_func) {
     s->alloc_func = BrotliDefaultAllocFunc;
